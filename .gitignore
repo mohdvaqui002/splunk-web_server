@@ -1,0 +1,12 @@
+.env
+.secrets/
+logs/*
+!logs/.gitkeep
+testing/evidence/*
+!testing/evidence/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+*.credential.xml
+*.pem
+*.key

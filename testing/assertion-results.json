@@ -1,0 +1,147 @@
+[
+  {
+    "id": "Q01",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q02",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q03",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q04",
+    "passed": true,
+    "detail": "Validated 4 result rows"
+  },
+  {
+    "id": "Q05",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q06",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q07",
+    "passed": true,
+    "detail": "Validated 19 result rows"
+  },
+  {
+    "id": "Q08",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q09",
+    "passed": true,
+    "detail": "Validated 2 result rows"
+  },
+  {
+    "id": "Q10",
+    "passed": true,
+    "detail": "Validated 2 result rows"
+  },
+  {
+    "id": "Q11",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q12",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q13",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q14",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q15",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q16",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q17",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q18",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q19",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "Q20",
+    "passed": true,
+    "detail": "Validated 1 result rows"
+  },
+  {
+    "id": "NORMAL",
+    "passed": true,
+    "detail": "12 normal requests; no detections"
+  },
+  {
+    "id": "DUPLICATES",
+    "passed": true,
+    "detail": "One event per Nginx request_id"
+  },
+  {
+    "id": "TIMESTAMP",
+    "passed": true,
+    "detail": "{\"time_error\":\"0.000000\",\"min_latency\":\"0\",\"max_latency\":\"3\",\"avg_latency\":\"1.4444444444444444\"}"
+  },
+  {
+    "id": "BOUNDARY-directory_scan",
+    "passed": true,
+    "detail": "Below-threshold sample must not match"
+  },
+  {
+    "id": "ISOLATED-directory_scan",
+    "passed": true,
+    "detail": "Isolated scenario reaches the expected rolling threshold"
+  },
+  {
+    "id": "BOUNDARY-unauthorized",
+    "passed": true,
+    "detail": "Below-threshold sample must not match"
+  },
+  {
+    "id": "ISOLATED-unauthorized",
+    "passed": true,
+    "detail": "Isolated scenario reaches the expected rolling threshold"
+  },
+  {
+    "id": "BOUNDARY-high_rate",
+    "passed": true,
+    "detail": "Below-threshold sample must not match"
+  },
+  {
+    "id": "ISOLATED-high_rate",
+    "passed": true,
+    "detail": "Isolated scenario reaches the expected rolling threshold"
+  }
+]

@@ -1,0 +1,4 @@
+ip,domain,indicator_type,threat_category,confidence,source,last_updated
+127.0.0.1,lab.invalid,ip,synthetic_training_only,demo_only,local_fixture_not_threat_intelligence,2026-11-28
+192.0.2.10,example.invalid,ip,synthetic_documentation_only,demo_only,RFC5737_documentation_range,2026-11-28
+198.51.100.20,test.invalid,ip,synthetic_documentation_only,demo_only,RFC5737_documentation_range,2026-11-28

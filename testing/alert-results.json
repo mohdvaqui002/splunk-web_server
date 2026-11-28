@@ -1,0 +1,58 @@
+[
+  {
+    "id": "DET-001",
+    "trigger_utc": "2026-11-28T04:10:02.0000000+00:00",
+    "trigger_ist": "2026-11-28T09:40:02.0000000+05:30",
+    "observed_delay_seconds": 95.04,
+    "note": "Delay from scenario threshold request send-time to recorded trigger; combined source traffic can cross a threshold earlier."
+  },
+  {
+    "id": "DET-002",
+    "trigger_utc": "2026-11-28T04:11:02.0000000+00:00",
+    "trigger_ist": "2026-11-28T09:41:02.0000000+05:30",
+    "observed_delay_seconds": 154.54,
+    "note": "Delay from scenario threshold request send-time to recorded trigger; combined source traffic can cross a threshold earlier."
+  },
+  {
+    "id": "DET-003",
+    "trigger_utc": "2026-11-28T04:12:02.0000000+00:00",
+    "trigger_ist": "2026-11-28T09:42:02.0000000+05:30",
+    "observed_delay_seconds": 214.0,
+    "note": "Delay from scenario threshold request send-time to recorded trigger; combined source traffic can cross a threshold earlier."
+  },
+  {
+    "id": "DET-004",
+    "trigger_utc": "2026-11-28T04:13:01.0000000+00:00",
+    "trigger_ist": "2026-11-28T09:43:01.0000000+05:30",
+    "observed_delay_seconds": 272.49,
+    "note": "Delay from scenario threshold request send-time to recorded trigger; combined source traffic can cross a threshold earlier."
+  },
+  {
+    "id": "DET-005",
+    "trigger_utc": "2026-11-28T04:09:01.0000000+00:00",
+    "trigger_ist": "2026-11-28T09:39:01.0000000+05:30",
+    "observed_delay_seconds": 30.98,
+    "note": "Delay from scenario threshold request send-time to recorded trigger; combined source traffic can cross a threshold earlier."
+  },
+  {
+    "id": "DET-006",
+    "trigger_utc": "2026-11-28T04:10:02.0000000+00:00",
+    "trigger_ist": "2026-11-28T09:40:02.0000000+05:30",
+    "observed_delay_seconds": 91.48,
+    "note": "Delay from scenario threshold request send-time to recorded trigger; combined source traffic can cross a threshold earlier."
+  },
+  {
+    "id": "DET-007",
+    "trigger_utc": "2026-11-28T04:11:02.0000000+00:00",
+    "trigger_ist": "2026-11-28T09:41:02.0000000+05:30",
+    "observed_delay_seconds": 142.96,
+    "note": "Delay from scenario threshold request send-time to recorded trigger; combined source traffic can cross a threshold earlier."
+  },
+  {
+    "id": "DET-008",
+    "trigger_utc": "2026-11-28T04:12:02.0000000+00:00",
+    "trigger_ist": "2026-11-28T09:42:02.0000000+05:30",
+    "observed_delay_seconds": 210.71,
+    "note": "Delay from scenario threshold request send-time to recorded trigger; combined source traffic can cross a threshold earlier."
+  }
+]

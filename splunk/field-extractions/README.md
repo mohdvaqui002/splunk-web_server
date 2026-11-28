@@ -1,0 +1,3 @@
+# Field extraction
+
+JSON fields are extracted once at search time with KV_MODE=json. INDEXED_EXTRACTIONS is intentionally unset. timestamp includes an explicit UTC offset; _time is parsed from that field. host is also Splunk metadata; the raw host value records the HTTP Host header. Use `spath input=_raw path=host output=http_host` to inspect it without confusing the two meanings. src_ip is the transport peer, not a synthetic or trusted-forwarded identity. lab_run and lab_scenario are validation labels supplied by the client; none of the rules uses them to decide whether traffic is suspicious.

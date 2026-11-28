@@ -1,0 +1,6 @@
+index=web_security sourcetype="web_security:nginx:json" earliest=-5m latest=now
+| `web_security_enrich`
+| where suspicious=1
+| mvexpand detection_id
+| stats dc(detection_id) AS categories values(detection_id) AS detection_ids values(uri) AS uri BY src_ip
+| where categories>=2

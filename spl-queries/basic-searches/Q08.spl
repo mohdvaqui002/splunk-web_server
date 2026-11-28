@@ -1,0 +1,2 @@
+index=web_security sourcetype="web_security:nginx:json" earliest=-15m latest=now
+| stats count BY http_method

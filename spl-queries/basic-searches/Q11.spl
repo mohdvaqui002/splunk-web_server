@@ -1,0 +1,2 @@
+index=web_security sourcetype="web_security:nginx:json" earliest=-15m latest=now
+| where status=404 | stats count values(uri) AS uri BY src_ip | where count>=5

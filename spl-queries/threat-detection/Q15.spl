@@ -1,0 +1,6 @@
+index=web_security sourcetype="web_security:nginx:json" earliest=-5m latest=now
+| `web_security_enrich`
+| where flag_xss=1
+| stats count AS matched_requests min(_time) AS first_seen max(_time) AS last_seen values(uri) AS uri values(status) AS status values(lab_run) AS lab_run BY src_ip
+| eval detection_id="DET-003", detection_name="XSS indicators", severity="medium"
+| convert ctime(first_seen) ctime(last_seen)

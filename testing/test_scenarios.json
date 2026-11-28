@@ -1,0 +1,11 @@
+[
+  {"id":"repeated_404","paths":["/missing-lab-page"],"repeat":6,"expected_detection":["Q11"]},
+  {"id":"directory_scan","paths":["/missing-1","/missing-2","/missing-3","/missing-4","/missing-5","/missing-6"],"expected_detection":["DET-001"]},
+  {"id":"sqli","paths":["/?q=%27%20OR%201%3D1--","/?q=UNION%20SELECT%20lab_marker"],"expected_detection":["DET-002"]},
+  {"id":"xss","paths":["/?q=%3Cscript%3Elab_marker%3C%2Fscript%3E","/?q=%3Cimg%20src%3Dx%20onerror%3Dlab_marker%3E"],"expected_detection":["DET-003"]},
+  {"id":"traversal","paths":["/?file=..%2F..%2Flab-marker.txt","/?file=%252e%252e%252flab-marker.txt"],"expected_detection":["DET-004"]},
+  {"id":"unauthorized","paths":["/admin"],"repeat":6,"expected_detection":["DET-005"]},
+  {"id":"sensitive_files","paths":["/.env","/.git/config","/backup.sql"],"expected_detection":["DET-006"]},
+  {"id":"suspicious_ua","paths":["/about"],"user_agent":"sqlmap-synthetic-lab/1.0","expected_detection":["DET-008"]},
+  {"id":"high_rate","paths":["/"],"repeat":35,"expected_detection":["DET-007"]}
+]

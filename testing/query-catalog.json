@@ -1,0 +1,102 @@
+[
+  {
+    "id": "Q01",
+    "title": "Total requests",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| stats count AS total_requests"
+  },
+  {
+    "id": "Q02",
+    "title": "Successful requests",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| where status>=200 AND status<400 | stats count AS successful_requests"
+  },
+  {
+    "id": "Q03",
+    "title": "Failed requests",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| where status>=400 | stats count AS failed_requests"
+  },
+  {
+    "id": "Q04",
+    "title": "Status distribution",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| stats count BY status | sort - count"
+  },
+  {
+    "id": "Q05",
+    "title": "Unique sources",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| stats dc(src_ip) AS unique_sources"
+  },
+  {
+    "id": "Q06",
+    "title": "Top sources",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| stats count BY src_ip | sort - count"
+  },
+  {
+    "id": "Q07",
+    "title": "Popular URLs",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| stats count BY uri | sort - count"
+  },
+  {
+    "id": "Q08",
+    "title": "HTTP methods",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| stats count BY http_method"
+  },
+  {
+    "id": "Q09",
+    "title": "User agents",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| stats count BY user_agent | sort - count"
+  },
+  {
+    "id": "Q10",
+    "title": "Traffic timeline",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| timechart span=1m count"
+  },
+  {
+    "id": "Q11",
+    "title": "Repeated 404s",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-15m latest=now\n| where status=404 | stats count values(uri) AS uri BY src_ip | where count>=5"
+  },
+  {
+    "id": "Q12",
+    "title": "Repeated unauthorized access",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-5m latest=now\n| `web_security_enrich`\n| where flag_denied=1\n| stats count AS matched_requests min(_time) AS first_seen max(_time) AS last_seen values(uri) AS uri values(status) AS status values(lab_run) AS lab_run BY src_ip\n| eval detection_id=\"DET-005\", detection_name=\"Repeated unauthorized access\", severity=\"low\"\n| convert ctime(first_seen) ctime(last_seen)"
+  },
+  {
+    "id": "Q13",
+    "title": "Directory scanning",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-5m latest=now\n| `web_security_enrich`\n| where flag_scan=1\n| stats count AS matched_requests min(_time) AS first_seen max(_time) AS last_seen values(uri) AS uri values(status) AS status values(lab_run) AS lab_run BY src_ip\n| eval detection_id=\"DET-001\", detection_name=\"Directory scanning\", severity=\"low\"\n| convert ctime(first_seen) ctime(last_seen)"
+  },
+  {
+    "id": "Q14",
+    "title": "SQL injection indicators",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-5m latest=now\n| `web_security_enrich`\n| where flag_sql=1\n| stats count AS matched_requests min(_time) AS first_seen max(_time) AS last_seen values(uri) AS uri values(status) AS status values(lab_run) AS lab_run BY src_ip\n| eval detection_id=\"DET-002\", detection_name=\"SQL injection indicators\", severity=\"medium\"\n| convert ctime(first_seen) ctime(last_seen)"
+  },
+  {
+    "id": "Q15",
+    "title": "XSS indicators",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-5m latest=now\n| `web_security_enrich`\n| where flag_xss=1\n| stats count AS matched_requests min(_time) AS first_seen max(_time) AS last_seen values(uri) AS uri values(status) AS status values(lab_run) AS lab_run BY src_ip\n| eval detection_id=\"DET-003\", detection_name=\"XSS indicators\", severity=\"medium\"\n| convert ctime(first_seen) ctime(last_seen)"
+  },
+  {
+    "id": "Q16",
+    "title": "Directory traversal indicators",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-5m latest=now\n| `web_security_enrich`\n| where flag_traversal=1\n| stats count AS matched_requests min(_time) AS first_seen max(_time) AS last_seen values(uri) AS uri values(status) AS status values(lab_run) AS lab_run BY src_ip\n| eval detection_id=\"DET-004\", detection_name=\"Directory traversal indicators\", severity=\"medium\"\n| convert ctime(first_seen) ctime(last_seen)"
+  },
+  {
+    "id": "Q17",
+    "title": "Sensitive file probing",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-5m latest=now\n| `web_security_enrich`\n| where flag_sensitive=1\n| stats count AS matched_requests min(_time) AS first_seen max(_time) AS last_seen values(uri) AS uri values(status) AS status values(lab_run) AS lab_run BY src_ip\n| eval detection_id=\"DET-006\", detection_name=\"Sensitive file probing\", severity=\"medium\"\n| convert ctime(first_seen) ctime(last_seen)"
+  },
+  {
+    "id": "Q18",
+    "title": "Abnormal HTTP request frequency",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-5m latest=now\n| `web_security_enrich`\n| where flag_rate=1\n| stats count AS matched_requests min(_time) AS first_seen max(_time) AS last_seen values(uri) AS uri values(status) AS status values(lab_run) AS lab_run BY src_ip\n| eval detection_id=\"DET-007\", detection_name=\"Abnormal HTTP request frequency\", severity=\"low\"\n| convert ctime(first_seen) ctime(last_seen)"
+  },
+  {
+    "id": "Q19",
+    "title": "Suspicious user-agent activity",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-5m latest=now\n| `web_security_enrich`\n| where flag_ua=1\n| stats count AS matched_requests min(_time) AS first_seen max(_time) AS last_seen values(uri) AS uri values(status) AS status values(lab_run) AS lab_run BY src_ip\n| eval detection_id=\"DET-008\", detection_name=\"Suspicious user-agent activity\", severity=\"low\"\n| convert ctime(first_seen) ctime(last_seen)"
+  },
+  {
+    "id": "Q20",
+    "title": "Multiple suspicious activities",
+    "query": "index=web_security sourcetype=\"web_security:nginx:json\" earliest=-5m latest=now\n| `web_security_enrich`\n| where suspicious=1\n| mvexpand detection_id\n| stats dc(detection_id) AS categories values(detection_id) AS detection_ids values(uri) AS uri BY src_ip\n| where categories>=2"
+  }
+]
